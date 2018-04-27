@@ -182,7 +182,7 @@ The following directories will be required to be added to your matlab path using
 
 ## Optimisation can now be run from matlab:
 
-> calibrate
+    calibrate
 
 ## A common issue:
 
