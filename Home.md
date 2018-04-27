@@ -189,7 +189,11 @@ The following directories will be required to be added to your matlab path using
 Error using bin_load (line 40)
 csv-format failed to expand format string
 
-If so, then there is likely a libstdc++  linking error. Run matlab with `sudo LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6 matlab -desktop` (check where your library actuallly is first) see fix linker error in matlab when using system() or ! to run command line for more info.
+If so, then there is likely a libstdc++  linking error. Run matlab with:
+
+    sudo LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6 matlab -desktop
+
+Note: check where your library actually is first
 
 ## Output
 Output should display the calibrated offset of all sensors in the format:
