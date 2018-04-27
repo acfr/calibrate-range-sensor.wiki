@@ -1,4 +1,45 @@
+# Introduction
 The instructions here outline the steps required to extrinsically calibrate a a 3D sensor (such as Kinect or Velodyne) to a vehicle body frame defined by a 6D nav solution. This estimates the 3 transnational and 3 rotational offsets between the sensor frame and the body frame.
+
+## Further Reading:
+
+Error modeling and calibration of exteroceptive sensors for accurate mapping applications:
+
+https://onlinelibrary.wiley.com/doi/full/10.1002/rob.20315
+
+Calibration of range sensor pose on mobile platforms:
+
+https://ieeexplore.ieee.org/abstract/document/4398971/
+
+Reliable and safe autonomy for ground vehicles in unstructured environments (PhD Thesis)
+
+(Temporarily unavailable thanks to USYD marketing department)
+
+## How to cite:
+
+Please cite both the JFR paper and this github page
+
+>@article{underwood2010error,
+>
+>  title={Error modeling and calibration of exteroceptive sensors for accurate mapping applications},
+>
+>  author={Underwood, James P and Hill, Andrew and Peynot, Thierry and Scheding, Steven J},
+>
+>  journal={Journal of Field Robotics},
+>
+>  volume={27},
+>
+>  number={1},
+>
+>  pages={2--20},
+>
+>  year={2010},
+>
+>  publisher={Wiley Online Library}
+>
+>}
+
+
 
 # Software prerequisites: 
 Comma (https://github.com/acfr/comma)
