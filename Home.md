@@ -11,23 +11,27 @@ Matlab
 There are three main steps:
 
 ## Data Collection and Preparation
-Data set should include upright poles and planar surfaces and be in the following form:
+A calibration data set includes:
 
-Timestamped nav solution in form t, x, y, z, roll, pitch, yaw ( --binary=t,6d --fields=t,x,y,z,roll,pitch,yaw )
+A timestamped 6DOF vehicle trajectory in form --binary=t,6d --fields=t,x,y,z,roll,pitch,yaw
 
-Time synchronized pointclouds (1 point per time) in form  t, x, y, z ( --binary=t,3d --fields=t,x,y,z )
+Time synchronized points in the range-sensor frame (1 point per time) in form  --binary=t,3d --fields=t,x,y,z
+
+The data should be obtained while driving around a scene that includes combinations of planar surfaces and linear features (e.g. poles) all in varying orientations
 
 ## Feature Selection
-Uses /applications/calibration-prepare.
+Uses the script `/applications/calibration-prepare`
 
-Preprocesses your nav and pointcloud data and prompts you to label the features you will use for calibration. 
+Preprocesses your trajectory (nav) and pointcloud data and prompts you to label the features you will use for calibration. 
 
 Requires 2 files: nav.bin and sensor.bin, which contain the nav solution and pointcloud data respectively. 
 
 ## Optimisation
-Uses range-sensor-calibration/applications/calibrate.m
+Uses `/applications/calibrate.m`
 
 Requires editing of the matlab script so that feature list matches the features you label during Step 2.
+
+Optimises the sensor to body frame 6DOF offset to lower the error of points to their corresponding planar or linear features.
 
 # 1. Data Preparation: 
 
