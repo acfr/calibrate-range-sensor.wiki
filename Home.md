@@ -170,7 +170,7 @@ The following directories will be required to be added to your matlab path using
 > /range-sensor-calibration/costfunctions
 > /range-sensor-calibration/visualise
 
-## Optimisation can now be run:
+## Optimisation can now be run from matlab:
 
 > calibrate
 
@@ -185,13 +185,20 @@ If so, then there is likely a libstdc++  linking error. Run matlab with `sudo LD
 Output should display the calibrated offset of all sensors in the format:
 
 > optimised result:
+
 > offset=0.63465,-0.12016,0.00392,3.08299,-0.01799,1.56819   
+
 > offset before calibration (m/deg):
+
 > 0.7200 0 0 180.0000 0 90.0000
+
 >
+
 > offset after calibration (m/deg):
+
 > 0.6346 -0.1202 0.0039 176.6423 -1.0306 89.8507
 
-In the above, the line offset=0.63465,-0.12016,0.00392,3.08299,-0.01799,1.56819 would now be saved and added to any sensor listings in config files for the vehicle.
+
+In the above, the line `offset=0.63465,-0.12016,0.00392,3.08299,-0.01799,1.56819' would now be saved and added to any sensor listings in config files for the vehicle.
 
 Plots will also be displayed showing the selected features before and after calibration for visual inspection. If any feature appears to not have improved, try running optimisation again with that particular feature costFunction set to Ignore.
