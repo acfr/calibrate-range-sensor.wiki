@@ -19,24 +19,15 @@ Reliable and safe autonomy for ground vehicles in unstructured environments (PhD
 
 Please cite both the JFR paper and this github page
 
->@article{underwood2010error,
->
->  title={Error modeling and calibration of exteroceptive sensors for accurate mapping applications},
->
->  author={Underwood, James P and Hill, Andrew and Peynot, Thierry and Scheding, Steven J},
->
->  journal={Journal of Field Robotics},
->
->  volume={27},
->
->  number={1},
->
->  pages={2--20},
->
->  year={2010},
->
->  publisher={Wiley Online Library}
->
+>@article{underwood2010error,<br />
+>    title={Error modeling and calibration of exteroceptive sensors for accurate mapping applications},<br />
+>    author={Underwood, James P and Hill, Andrew and Peynot, Thierry and Scheding, Steven J},<br />
+>    journal={Journal of Field Robotics},<br />
+>    volume={27},<br />
+>    number={1},<br />
+>    pages={2--20},<br />
+>    year={2010},<br />
+>    publisher={Wiley Online Library}<br />
 >}
 
 
@@ -195,18 +186,12 @@ dataFolder: Indicate the address where your features files are, ie the directory
 costfunctions: Hopefully you remember or wrote down the type of feature for each feature ID!
 According with the type of feature you choose, define each cost function so that it corresponds to the relevant feature type, eg, for the above example using features selected in order Line, Plane, Plane and Line:
 
->	Ignore=@(x)(0);
->
->	costfunctions = cell(nFeatures,1);
->
->	costfunctions{1} = 'GeometricCostOfUnconstrainedLine';
->
->	costfunctions{2} = 'GeometricCostOfUnconstrainedPlane';
->
->	costfunctions{3} = 'GeometricCostOfUnconstrainedPlane';
->
->	costfunctions{4} = 'GeometricCostOfUnconstrainedLine';
->
+>	Ignore=@(x)(0);<br />
+>	costfunctions = cell(nFeatures,1);<br />
+>	costfunctions{1} = 'GeometricCostOfUnconstrainedLine';<br />
+>	costfunctions{2} = 'GeometricCostOfUnconstrainedPlane';<br />
+>	costfunctions{3} = 'GeometricCostOfUnconstrainedPlane';<br />
+>	costfunctions{4} = 'GeometricCostOfUnconstrainedLine';<br />
 >	%costfunctions{5} = Ignore;
 
 If after optimsation it is fond that a feature is not able to be fitted well, for instance points were accidently selected that aren't planar, it can be ignored as per number 5 above.
@@ -217,15 +202,11 @@ The initial estimate of offset will be loaded from the sensor.features.json file
 
 The following directories will be required to be added to your matlab path using addpath(directory):
 
-> ~/src/comma/csv/examples  (for using bin_load)
->
-> /range-sensor-calibration/applications
->
-> /range-sensor-calibration/impl
->
-> /range-sensor-calibration/costfunctions
->
-> /range-sensor-calibration/visualise
+> ~/src/comma/csv/examples  (for using bin_load)<br />
+> /applications<br />
+> /impl<br />
+> /costfunctions<br />
+> /visualise
 
 ## Optimisation can now be run from matlab:
 
@@ -245,16 +226,11 @@ Note: check where your library actually is first
 ## Output
 Output should display the calibrated offset of all sensors in the format:
 
-> optimised result:
->
-> offset=0.63465,-0.12016,0.00392,3.08299,-0.01799,1.56819   
->
-> offset before calibration (m/deg):
->
-> 0.7200 0 0 180.0000 0 90.0000
->
-> offset after calibration (m/deg):
->
+> optimised result:<br />
+> offset=0.63465,-0.12016,0.00392,3.08299,-0.01799,1.56819   <br />
+> offset before calibration (m/deg):<br />
+> 0.7200 0 0 180.0000 0 90.0000<br />
+> offset after calibration (m/deg):<br />
 > 0.6346 -0.1202 0.0039 176.6423 -1.0306 89.8507
 
 
