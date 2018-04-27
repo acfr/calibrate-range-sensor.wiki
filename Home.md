@@ -103,7 +103,7 @@ If using --rough, you should be able to specify a higher thinning ratio, because
 
 A concrete example:
 
-> /applications/calibration-prepare ./ --name=puck --offset=0.63680,-0.11904,0.00403,3.08345,-0.01786,1.56927  --rough=0.2 --thin=0.005
+    /applications/calibration-prepare ./ --name=puck --offset=0.63680,-0.11904,0.00403,3.08345,-0.01786,1.56927  --rough=0.2 --thin=0.005
 
 ### Process
 The first window that pops up should be a view-points window showing the nav solution. As long as it looks like the trajectory that you took when you ran your experiments it should be ok - close the window for view-points and let the script continue.
