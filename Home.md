@@ -87,23 +87,23 @@ The offsets are measured from the body frame to the sensor frame, and the angula
 ### Options for handling large point clouds:
 If your point cloud is not too large (e.g. < 30M points) you may opt to finely label your features in one hit. In This case use:
 
-~/src/range-sensor-calibration/applications/calibration-prepare ./ --name=<model> --offset=<initial_offset>
+> /applications/calibration-prepare ./ --name=<model> --offset=<initial_offset>
 
 If your point cloud is very large (e.g. velodyne with >> 10M points), it can be hard to visualise due to RAM limits and can be hard to label forground points given dense background
 
 To handle RAM limits, use the --thin option with a ratio that brings your data down to ~30M or fewer points. (warning) Note, if you get it wrong, currently the app will just use all your RAM and hang up your system
 
-~/src/range-sensor-calibration/applications/calibration-prepare ./ --name=<model> --offset=<initial_offset> --thin=0.001
+> /applications/calibration-prepare ./ --name=<model> --offset=<initial_offset> --thin=0.001
 
 To deal with the dense background, use the --rough option with a voxel size of 0.1m or 0.2m. This will first present you with a spatially regularised cloud with one point per voxel. You can label that roughly, then for fine alignment it will present only the dense data (subject to thinning) that is nearby your roughly selected features.
 
 If using --rough, you should be able to specify a higher thinning ratio, because only the points near your rough selection need to fit into RAM.
 
-~/src/range-sensor-calibration/applications/calibration-prepare ./ --name=<model> --offset=<initial_offset> --rough=0.2 --thin=0.005
+> /applications/calibration-prepare ./ --name=<model> --offset=<initial_offset> --rough=0.2 --thin=0.005
 
 A concrete example:
 
-../calibration-prepare ./ --name=puck --offset=0.63680,-0.11904,0.00403,3.08345,-0.01786,1.56927  --rough=0.2 --thin=0.005
+> /applications/calibration-prepare ./ --name=puck --offset=0.63680,-0.11904,0.00403,3.08345,-0.01786,1.56927  --rough=0.2 --thin=0.005
 
 ### Process
 The first window that pops up should be a view-points window showing the nav solution. As long as it looks like the trajectory that you took when you ran your experiments it should be ok - close the window for view-points and let the script continue.
@@ -136,14 +136,10 @@ Make sure to note down the type (ie line or plane) of each feature and it's ID f
 
 Click save and close the label-points window once this is done. Another window should now display the selcted features to confirm they are ok, close this and the script should produce sensor.features.bin, sensor.features.json and calibration.bin.
 
-features1.jpg
-
 Once you save and close label-points, a final view-points window will load to show you the final selection, that can be taken to the matlab optimisation step.
 
-features2.jpg
-
 # 3. Optimisation
-The matlab script calibration.m should be in the same folder as calibration-prepare, /range-sensor-calibration/applications.
+The matlab script calibration.m should be in the same folder as calibration-prepare (/applications).
 
 There are a few things to modify inside this script in order to run the calibration:
 
@@ -152,14 +148,14 @@ dataFolder: Indicate the address where your features files are, ie the directory
 costfunctions: Hopefully you remember or wrote down the type of feature for each feature ID!
 According with the type of feature you choose, define each cost function so that it corresponds to the relevant feature type, eg, for the above example using features selected in order Line, Plane, Plane and Line:
 
-70	Ignore=@(x)(0);
-71
-72	costfunctions = cell(nFeatures,1);
-73	costfunctions{1} = 'GeometricCostOfUnconstrainedLine';
-74	costfunctions{2} = 'GeometricCostOfUnconstrainedPlane';
-75	costfunctions{3} = 'GeometricCostOfUnconstrainedPlane';
-76	costfunctions{4} = 'GeometricCostOfUnconstrainedLine';
-77	%costfunctions{5} = Ignore;
+>	Ignore=@(x)(0);
+>	costfunctions = cell(nFeatures,1);
+>	costfunctions{1} = 'GeometricCostOfUnconstrainedLine';
+>	costfunctions{2} = 'GeometricCostOfUnconstrainedPlane';
+>	costfunctions{3} = 'GeometricCostOfUnconstrainedPlane';
+>	costfunctions{4} = 'GeometricCostOfUnconstrainedLine';
+>	%costfunctions{5} = Ignore;
+
 If after optimsation it is fond that a feature is not able to be fitted well, for instance points were accidently selected that aren't planar, it can be ignored as per number 5 above.
 
 If calibration is being done for multiple sensors, make sure all feature files are in dataFolder in the form *features.bin. They will be included in the optimisation automatically.
@@ -168,34 +164,34 @@ The initial estimate of offset will be loaded from the sensor.features.json file
 
 The following directories will be required to be added to your matlab path using addpath(directory):
 
-~/src/comma/csv/examples  (for using bin_load)
- /range-sensor-calibration/applications
- /range-sensor-calibration/impl
- /range-sensor-calibration/costfunctions
- /range-sensor-calibration/visualise
+> ~/src/comma/csv/examples  (for using bin_load)
+> /range-sensor-calibration/applications
+> /range-sensor-calibration/impl
+> /range-sensor-calibration/costfunctions
+> /range-sensor-calibration/visualise
 
-Optimisation can now be run:
+## Optimisation can now be run:
 
->>calibrate
+> calibrate
 
-A common issue:
+## A common issue:
 
 Error using bin_load (line 40)
 csv-format failed to expand format string
 
 If so, then there is likely a libstdc++  linking error. Run matlab with `sudo LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6 matlab -desktop` (check where your library actuallly is first) see fix linker error in matlab when using system() or ! to run command line for more info.
 
-Output
+## Output
 Output should display the calibrated offset of all sensors in the format:
 
-optimised result:
-offset=0.63465,-0.12016,0.00392,3.08299,-0.01799,1.56819   
-offset before calibration (m/deg):
-0.7200 0 0 180.0000 0 90.0000
-
-offset after calibration (m/deg):
-0.6346 -0.1202 0.0039 176.6423 -1.0306 89.8507
+> optimised result:
+> offset=0.63465,-0.12016,0.00392,3.08299,-0.01799,1.56819   
+> offset before calibration (m/deg):
+> 0.7200 0 0 180.0000 0 90.0000
+>
+> offset after calibration (m/deg):
+> 0.6346 -0.1202 0.0039 176.6423 -1.0306 89.8507
 
 In the above, the line offset=0.63465,-0.12016,0.00392,3.08299,-0.01799,1.56819 would now be saved and added to any sensor listings in config files for the vehicle.
 
-Plots will also be displayed showing the selected features before and after calibration for visual inspection. If any feature appears to not have improved, try running optimsation again with that particular feature costFunction set to Ignore.
+Plots will also be displayed showing the selected features before and after calibration for visual inspection. If any feature appears to not have improved, try running optimisation again with that particular feature costFunction set to Ignore.
