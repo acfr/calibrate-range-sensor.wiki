@@ -81,12 +81,12 @@ Start simple and obtain data from existing features like buildings and lamp-post
 ## Navigation Data
 Must be in a single binary file named nav.bin.
 
-Format: time, x, y, z, roll, pitch, yaw ( --binary=t,6d --fields=t,x,y,z,roll,pitch,yaw )
+Format: --fields=t,x,y,z,roll,pitch,yaw --binary=t,6d
 
 ## Pointcloud Data
 Must be in a single binary file named sensor.bin (where "sensor" can be whatever name you prefer, e.g. puck.bin).
 
-Format: time, x, y, z ( --binary=t,3d --fields=t,x,y,z )
+Format: --fields=t,x,y,z --binary=t,3d 
 
 # 2. Feature Selection
 This step involves making an intial estimate regarding the offset of the sensor to the body frame of the vehicle (centre of navigation (nav data) frame), then running the calibration-prepare script to manually label planar or linear (pole-like) features in the environment. 
