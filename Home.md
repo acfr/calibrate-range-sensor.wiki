@@ -149,11 +149,17 @@ costfunctions: Hopefully you remember or wrote down the type of feature for each
 According with the type of feature you choose, define each cost function so that it corresponds to the relevant feature type, eg, for the above example using features selected in order Line, Plane, Plane and Line:
 
 >	Ignore=@(x)(0);
+>
 >	costfunctions = cell(nFeatures,1);
+>
 >	costfunctions{1} = 'GeometricCostOfUnconstrainedLine';
+>
 >	costfunctions{2} = 'GeometricCostOfUnconstrainedPlane';
+>
 >	costfunctions{3} = 'GeometricCostOfUnconstrainedPlane';
+>
 >	costfunctions{4} = 'GeometricCostOfUnconstrainedLine';
+>
 >	%costfunctions{5} = Ignore;
 
 If after optimsation it is fond that a feature is not able to be fitted well, for instance points were accidently selected that aren't planar, it can be ignored as per number 5 above.
