@@ -1,4 +1,4 @@
-The instructions here outline the steps required to extrinsically calibrate a a 3D sensor (such as Kinect or Velodyne) and a 6D nav solution, determining the transnational and angular offsets between the sensor frame and the body frame.
+The instructions here outline the steps required to extrinsically calibrate a a 3D sensor (such as Kinect or Velodyne) to a vehicle body frame defined by a 6D nav solution. This estimates the 3 transnational and 3 rotational offsets between the sensor frame and the body frame.
 
 # Software prerequisites: 
 Snark (https://github.com/acfr/snark)
