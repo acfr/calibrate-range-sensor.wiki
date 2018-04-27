@@ -2,6 +2,7 @@ The instructions here outline the steps required to extrinsically calibrate a a 
 
 # Software prerequisites: 
 Snark (https://github.com/acfr/snark)
+
 Comma (https://github.com/acfr/comma)
 
 # Calibration Method
@@ -9,18 +10,22 @@ There are three main steps:
 
 ## Data Collection and Preparation
 Data set should include upright poles and planar surfaces and be in the following form:
+
 Timestamped nav solution in form t, x, y, z, roll, pitch, yaw ( --binary=t,6d --fields=t,x,y,z,roll,pitch,yaw )
+
 Time synchronized pointclouds (1 point per time) in form  t, x, y, z ( --binary=t,3d --fields=t,x,y,z )
 
 ## Feature Selection
-Uses range-sensor-calibration/applications/calibration-prepare.
+Uses /applications/calibration-prepare.
+
 Preprocesses your nav and pointcloud data and prompts you to label the features you will use for calibration. 
+
 Requires 2 files: nav.bin and sensor.bin, which contain the nav solution and pointcloud data respectively. 
 
 ## Optimisation
 Uses range-sensor-calibration/applications/calibrate.m
-Requires editing of the matlab script so that feature list matches the features you label during Step 2.
 
+Requires editing of the matlab script so that feature list matches the features you label during Step 2.
 
 # 1. Data Preparation: 
 
@@ -30,19 +35,17 @@ The vehicle's trajectory should be relatively smooth throughout the data set. If
 
 You will get a more accurate result in all 6 degrees if the vehicle itself observes all features (poles/planes) from a wide variety of perspectives and vehicle body angles. It is usually easy to view all features from different x/y locations and heading (yaw) angles, but it can be harder to view features while the vehicle is rolled or pitched. If there is a convenient hill that can induce roll/pitch, drive along it in different angles while observing the features. Sometimes it may be necessary to use a portable ramp to roll/pitch the vehicle. 
 
-I suggest you start simple, and obtain data from existing features like buildings and lamp-posts, while rolling/pitching using existing terrain. But if the results are not sufficiently accurate, add new features and bring a ramp.
-
-The guidelines provided in  'What Makes a Good Dataset' on the CAS Wiki - Range Sensor Calibration page are a useful reference, though out of date. 
+Start simple and obtain data from existing features like buildings and lamp-posts, while rolling/pitching using existing terrain. But if the results are not sufficiently accurate, add new features and bring a ramp.
 
 ## Navigation Data
-Must be in a single binary file named nav.bin, in the format: time, x, y, z, roll, pitch, yaw ( --binary=t,6d --fields=t,x,y,z,roll,pitch,yaw )
+Must be in a single binary file named nav.bin.
 
-For notes on how to generate this for specific sensors, see "Platform Specific Notes" below
+Format: time, x, y, z, roll, pitch, yaw ( --binary=t,6d --fields=t,x,y,z,roll,pitch,yaw )
 
 ## Pointcloud Data
-Must be in a single binary file named sensor.bin (where "sensor" can be whatever name you prefer, e.g. puck.bin), in the format: time, x, y, z ( --binary=t,3d --fields=t,x,y,z )
+Must be in a single binary file named sensor.bin (where "sensor" can be whatever name you prefer, e.g. puck.bin).
 
-For notes on how to generate this for specific sensors, see "Platform Specific Notes" below
+Format: time, x, y, z ( --binary=t,3d --fields=t,x,y,z )
 
 # 2. Feature Selection
 This step involves making an intial estimate regarding the offset of the sensor to the body frame of the vehicle (centre of navigation (nav data) frame), then running the calibration-prepare script to manually label planar or linear (pole-like) features in the environment. 
@@ -60,15 +63,17 @@ The offsets are measured from the body frame to the sensor frame, and the angula
 1. Orient your right hand at the navigation / platform body frame centre, with thumb along +X, 1st (index) finger along +Y and third (rude) finger along +Z.
 2. Before rotating your hand, note the offsets: how do you move in that frame of reference, to get to the sensor frame. 
 3. Now how do you rotate your hand to re-align it to be parallel to the sensor frame (ignore translation).
+
     a) First rotate around 3rd finger
+
     b) then from that new orientation rotate around 2nd finger
+
     c) then from that new orientation rotate around your thumb. 
+
     d) That is the Euler ZYZ convention. Don't break your wrist.
 
 ## Running calibration-prepare
-calibration-prepare is a script located in range-sensor-calibration/applications that uses inputs of nav.bin and sensor.bin and outputs features.bin through the user's selection of features in the pointcloud.
-
-Note that calibration-prepare is not currently publicly released software and that manual changes to script will be required during this process.
+/applications/calibration-prepare uses inputs of nav.bin and sensor.bin and outputs features.bin through the user's selection of features in the pointcloud.
 
 ### Summary of utility
 --name=foo : can be anything, corresponds to point cloud data file foo.bin (binary=t,3d;fields=t,x,y,z)
