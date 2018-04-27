@@ -87,19 +87,19 @@ The offsets are measured from the body frame to the sensor frame, and the angula
 ### Options for handling large point clouds:
 If your point cloud is not too large (e.g. < 30M points) you may opt to finely label your features in one hit. In This case use:
 
-> /applications/calibration-prepare ./ --name=<model> --offset=<initial_offset>
+    /applications/calibration-prepare ./ --name=<model> --offset=<initial_offset>
 
 If your point cloud is very large (e.g. velodyne with >> 10M points), it can be hard to visualise due to RAM limits and can be hard to label forground points given dense background
 
 To handle RAM limits, use the --thin option with a ratio that brings your data down to ~30M or fewer points. (warning) Note, if you get it wrong, currently the app will just use all your RAM and hang up your system
 
-> /applications/calibration-prepare ./ --name=<model> --offset=<initial_offset> --thin=0.001
+    /applications/calibration-prepare ./ --name=<model> --offset=<initial_offset> --thin=0.001
 
 To deal with the dense background, use the --rough option with a voxel size of 0.1m or 0.2m. This will first present you with a spatially regularised cloud with one point per voxel. You can label that roughly, then for fine alignment it will present only the dense data (subject to thinning) that is nearby your roughly selected features.
 
 If using --rough, you should be able to specify a higher thinning ratio, because only the points near your rough selection need to fit into RAM.
 
-> /applications/calibration-prepare ./ --name=<model> --offset=<initial_offset> --rough=0.2 --thin=0.005
+    /applications/calibration-prepare ./ --name=<model> --offset=<initial_offset> --rough=0.2 --thin=0.005
 
 A concrete example:
 
@@ -112,9 +112,9 @@ If there are jumps or other problems with the nav data, ctrl-c out and filter ba
 
 The next window that pops up should be a label-points window to select each of the features.
 
-    If --rough was specified, this will be for quick, rough selection. Don't be too precise, you can refine in the next step.
+If --rough was specified, this will be for quick, rough selection. Don't be too precise, you can refine in the next step.
 
-    If --rough was not specified, this will be for fine feature selection in the first pass. No chance to refine later.
+If --rough was not specified, this will be for fine feature selection in the first pass. No chance to refine later.
 
 If --rough was specified, label-points will pop up again, with denser data (depending on --thin) only near the rough features. They'll be pre-labelled accordingly, so label points you don't want with 0. This is fine labelling, no chance for further refinement.
 
