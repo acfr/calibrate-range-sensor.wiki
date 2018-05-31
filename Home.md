@@ -240,3 +240,11 @@ Output should display the calibrated offset of all sensors in the format:
 In the above, the line `offset=0.63465,-0.12016,0.00392,3.08299,-0.01799,1.56819` would now be saved and added to any sensor listings in config files for the vehicle.
 
 Plots will also be displayed showing the selected features before and after calibration for visual inspection. If any feature appears to not have improved, try running optimisation again with that particular feature costFunction set to Ignore.
+
+# Notes
+## calibration-prepare
+**MAXGAP** parameter: max valid time gap between two successive nav records; if this is too low many or all the points will be discarded; Currently no command line option; it needs to be set in the script
+
+## Optimisation
+**bounds** variable (in calibrate.m): defines bounds for search space around the initial estimate, if the initial estimate is way off, bounds needs to be set to higher value. currently not read from configuration, units are in meters and radian.
+
