@@ -16,7 +16,7 @@ https://ieeexplore.ieee.org/abstract/document/4398971/
 
 Reliable and safe autonomy for ground vehicles in unstructured environments (PhD Thesis)
 
-(Temporarily unavailable thanks to USYD marketing department)
+https://ses.library.usyd.edu.au/handle/2123/18383
 
 ## How to cite:
 
